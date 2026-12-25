@@ -11,6 +11,20 @@
 | [03. RAG в диалоге](labs/03_rag/README.md) | Векторный поиск по регламентам DWH, ответы с источниками | [Выполненный Notebook](labs/03_rag/notebooks/03_rag.ipynb) · [Отчёт](labs/03_rag/reports/homework_3.md) |
 | [04. Анкета в Langflow](labs/04_anketa/README.md) | Память по сессиям, RAG, If-Else, Loop и собственный FastMCP | [Граф](labs/04_anketa/anketa.json) · [Пример диалога](labs/04_anketa/demo.md) |
 
+## Скриншоты работы агента в Langflow
+
+В [примере с анкетой проекта DWH](screenshots/) Анна описывает задачу учёта поздних возвратов. Агент заполняет шесть полей из семи и спрашивает, как часто обновлять данные. После ответа «Ежедневно» он подбирает регламент и формирует рекомендации.
+
+| Скриншот | Что видно в Langflow |
+|---|---|
+| [Граф во время запуска](screenshots/01-flow-running.png) | Весь граф, обе ветки If-Else и индикатор Running flow |
+| [Следующий вопрос](screenshots/02-next-question.png) | Ветка False запрашивает частоту обновления данных |
+| [Память анкеты · Qwen](screenshots/03-memory.png) | В профиле сохранены все семь полей, статус `complete` |
+| [Знания · RAG](screenshots/04-rag.png) | На выходе блока видны темы `modeling` и `quality` и фрагменты регламента из `sales.md` |
+| [MCP Tool · rules](screenshots/05-mcp.png) | Инструмент вернул список проверок качества данных для темы `quality` |
+| [Loop · Done](screenshots/06-loop.png) | Цикл собрал результаты по обеим темам |
+| [Итоговый Chat Output](screenshots/07-final.png) | Ответ агента с профилем, вопросом по модели данных, проверками и источниками |
+
 ## Быстрый старт
 
 Windows, Python 3.12+. Все команды ниже выполняются **из корня репозитория**.
